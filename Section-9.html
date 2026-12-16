@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>9. Run the In-Store Comparison</title><style>body{font:16px/1.55 -apple-system,BlinkMacSystemFont,Arial,sans-serif;color:#172b4d;max-width:800px;margin:30px auto;padding:0 22px}h1,h2{line-height:1.25}h1{font-size:1.8rem}h2{font-size:1.3rem;margin-top:1.55em}li{margin:.58em 0}table{border-collapse:collapse;max-width:100%;margin:1em 0}th,td{text-align:left;padding:7px 12px;border:1px solid #c4cdd5}th,code{background:#f1f5f9}code{font-size:.94em;overflow-wrap:anywhere}th{font-weight:600}</style></head><body><h1>9. Run the In-Store Comparison</h1>
+<h2>Before Starting the Test</h2><ol>
+<li>Connect the iPhone to the Mac using a USB cable. Keep the iPhone connected and the Mac awake throughout testing.
+</li>
+<li>In Xcode, select <strong>Product → Scheme → Edit Scheme → Run → Arguments → Environment Variables</strong>.
+</li>
+<li>Ensure the following environment variables are added and enabled.
+<table>
+<tr><th>Environment Variable</th><th>Value</th></tr>
+<tr><td><code>SAMS_STORE_TEST</code></td><td><code>1</code></td></tr>
+<tr><td><code>SAMS_STORE_TEST_LABEL</code></td><td><code>store_visit</code></td></tr>
+</table>
+</li>
+<li>Click <strong>Close</strong> and press <strong>Command + R</strong> to build and run the application on the connected iPhone.
+</li>
+<li>Open the Xcode debug console using <strong>Command + Shift + C</strong>. Enter the following in the console filter to display only the relevant scanner logs.
+<p><code>SAMS_STORE_TEST</code></p>
+</li>
+<li>Ensure Screen Recording is available in the iPhone’s Control Center.
+</li>
+<li>Verify that the iPhone has sufficient battery and storage space for screen recordings and captured frames.
+</li>
+</ol>
+<h2>At the Club</h2><ol>
+<li>Launch Scan &amp; Go and confirm that the correct club is detected. Ensure any previously configured club overrides are disabled.
+</li>
+<li>Record the following test parameters.
+<ul><li>Club number</li><li>Testing date</li><li>Device model</li><li>iOS version</li><li>Application version</li></ul>
+</li>
+<li>Collect the products identified for testing.
+</li>
+<li>Select <strong>Osiris</strong> as the scanner engine using the Scan &amp; Go Debug Menu, as described in Section 7.
+</li>
+<li>Ensure the scanner is configured to use <strong>Single scan</strong> mode.
+</li>
+<li>Start the iPhone screen recording.
+</li>
+<li>Position the product barcode in front of the camera before opening the scanner. Keep the entire barcode visible.
+</li>
+<li>Tap the <strong>Scan</strong> button and hold the phone steady until the scan is confirmed.
+</li>
+<li>Verify that the Xcode console displays the following information for a successful scan.
+<table>
+<tr><th>Field/Event</th><th>Expected Result</th></tr>
+<tr><td><code>engine</code></td><td>Osiris</td></tr>
+<tr><td><code>status</code></td><td>READ</td></tr>
+<tr><td><code>decode_ms</code></td><td>Frame decoding time in milliseconds</td></tr>
+<tr><td><code>codes</code></td><td>Decoded barcode matching the product</td></tr>
+<tr><td><code>IMAGE_SAVED</code></td><td>Confirmation that the successful frame was saved</td></tr>
+</table>
+</li>
+<li>Repeat the scanning process for all remaining products. Note any unsuccessful scans, retries or unexpected behavior.
+</li>
+<li>Stop the screen recording once all products have been tested with Osiris.
+</li>
+<li>Switch the scanner engine to <strong>Digimarc</strong> using the Scan &amp; Go Debug Menu. Close and reopen the scanner for the changes to take effect.
+</li>
+<li>Start a new screen recording and repeat the same testing procedure for all products in the same order. Verify that the <code>engine</code> field now displays <code>Digimarc</code>.
+</li>
+<li>Stop the screen recording after completing the Digimarc tests.
+</li>
+<li>Keep the application installed and retrieve the logs and captured frames by following Section 10.
+</li>
+</ol>
+<h2>Important Notes</h2><ul><li>Maintain approximately the same camera position, distance, angle and lighting for both engines.</li><li>Use the same physical products for both tests.</li><li>One continuous screen recording per engine is sufficient.</li><li>A single Xcode run is sufficient for both engines.</li><li>Do not uninstall the application before retrieving the logs and captured frames.</li></ul></body></html>
